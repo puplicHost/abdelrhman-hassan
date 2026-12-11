@@ -113,8 +113,7 @@
         }
 
         body.is-loading,
-        body.is-menu-open,
-        body.is-dialog-open {
+        body.is-menu-open {
             overflow: hidden;
         }
 
@@ -1782,274 +1781,6 @@
             font-size: 0.9rem;
             line-height: 1.75;
         }
-
-        /* Reviews */
-        .reviews-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: end;
-            justify-content: space-between;
-            gap: 2rem;
-            margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
-        }
-
-        .reviews-title {
-            max-width: 12ch;
-            font-family: var(--display);
-            font-size: clamp(3.2rem, 7vw, 7.5rem);
-            font-weight: 400;
-            line-height: 0.88;
-            letter-spacing: 0.005em;
-            text-transform: uppercase;
-        }
-
-        .reviews-title em {
-            color: var(--accent);
-            font-style: normal;
-        }
-
-        .reviews-intro {
-            max-width: 23rem;
-            padding-bottom: 0.4rem;
-            color: var(--muted);
-            font-size: 0.92rem;
-            line-height: 1.7;
-        }
-
-        .reviews-wrap {
-            position: relative;
-            margin-inline: calc(var(--gutter) * -1);
-            padding-inline: var(--gutter);
-        }
-
-        .reviews-track {
-            display: flex;
-            gap: 1rem;
-            overflow-x: auto;
-            padding-bottom: 1rem;
-            scroll-snap-type: x mandatory;
-            scrollbar-width: none;
-            overscroll-behavior-inline: contain;
-        }
-
-        .reviews-track::-webkit-scrollbar {
-            display: none;
-        }
-
-        .review-card {
-            position: relative;
-            flex: 0 0 clamp(15rem, 24vw, 22rem);
-            padding: 0.55rem;
-            border: 1px solid var(--line);
-            background: var(--bg-elevated);
-            color: var(--fg);
-            cursor: zoom-in;
-            scroll-snap-align: start;
-            text-align: left;
-            transition: border-color 0.35s ease, transform 0.5s var(--ease);
-        }
-
-        .review-card:hover {
-            border-color: var(--line-strong);
-            transform: translateY(-0.35rem);
-        }
-
-        .review-card img {
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            object-fit: cover;
-            filter: saturate(0.65) contrast(1.04);
-            transition: filter 0.5s ease, transform 0.7s var(--ease);
-        }
-
-        .review-card:hover img {
-            filter: saturate(1) contrast(1.02);
-            transform: scale(1.018);
-        }
-
-        .review-card__meta {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            padding: 0.65rem 0.1rem 0.1rem;
-            color: var(--muted);
-            font-size: 0.57rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-
-        .review-card__meta span:last-child {
-            color: var(--dim);
-        }
-
-        .review-card__hover {
-            position: absolute;
-            top: 1.15rem;
-            right: 1.15rem;
-            display: grid;
-            width: 2rem;
-            height: 2rem;
-            place-items: center;
-            background: var(--accent);
-            color: var(--ink);
-            font-size: 0.9rem;
-            opacity: 0;
-            transform: translateY(0.4rem);
-            transition: opacity 0.35s ease, transform 0.35s var(--ease);
-        }
-
-        .review-card:hover .review-card__hover,
-        .review-card:focus-visible .review-card__hover {
-            opacity: 1;
-            transform: none;
-        }
-
-        .reviews-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            margin-top: 1.2rem;
-        }
-
-        .reviews-hint {
-            color: var(--dim);
-            font-size: 0.63rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-
-        .slider-buttons {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .slider-btn {
-            display: grid;
-            width: 2.8rem;
-            height: 2.8rem;
-            place-items: center;
-            border: 1px solid var(--line-strong);
-            background: transparent;
-            color: var(--fg);
-            cursor: pointer;
-            font-size: 1rem;
-            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
-        }
-
-        .slider-btn:hover:not(:disabled) {
-            border-color: var(--accent);
-            background: var(--accent);
-            color: var(--ink);
-        }
-
-        .slider-btn:disabled {
-            cursor: not-allowed;
-            opacity: 0.28;
-        }
-
-        /* Dialog */
-        .review-dialog {
-            width: min(92vw, 72rem);
-            max-height: 92vh;
-            padding: 0;
-            border: 1px solid rgba(242, 239, 232, 0.22);
-            background: var(--bg);
-            color: var(--fg);
-            overflow: auto;
-        }
-
-        .review-dialog::backdrop {
-            background: rgba(4, 5, 6, 0.94);
-            -webkit-backdrop-filter: blur(8px);
-            backdrop-filter: blur(8px);
-        }
-
-        .review-dialog__inner {
-            padding: 1rem;
-        }
-
-        .review-dialog__top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            margin-bottom: 1rem;
-            color: var(--muted);
-            font-size: 0.62rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-
-        .review-dialog__close {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: transparent;
-            color: var(--fg);
-            cursor: pointer;
-            font-size: 0.68rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .review-dialog__close span {
-            font-size: 1.3rem;
-            line-height: 0.8;
-            transition: transform 0.3s var(--ease);
-        }
-
-        .review-dialog__close:hover span {
-            transform: rotate(90deg);
-        }
-
-        .review-dialog__image {
-            display: block;
-            max-height: 66vh;
-            width: auto;
-            max-width: 100%;
-            margin-inline: auto;
-            object-fit: contain;
-        }
-
-        .review-dialog__bottom {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            margin-top: 1rem;
-            color: var(--dim);
-            font-size: 0.65rem;
-            line-height: 1.5;
-        }
-
-        .review-dialog__nav {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .review-dialog__nav button {
-            padding: 0.5rem 0.7rem;
-            border: 1px solid var(--line);
-            background: transparent;
-            color: var(--fg);
-            cursor: pointer;
-            font-size: 0.61rem;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-        }
-
-        .review-dialog__nav button:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
         /* Contact */
         .contact {
             position: relative;
@@ -2325,21 +2056,6 @@
             color: var(--ink);
         }
 
-        @keyframes dialog-in {
-            from {
-                opacity: 0;
-                transform: translateY(1rem) scale(0.985);
-            }
-            to {
-                opacity: 1;
-                transform: none;
-            }
-        }
-
-        .review-dialog[open] {
-            animation: dialog-in 0.45s var(--ease);
-        }
-
         @media (max-width: 1200px) {
             .section-head {
                 grid-template-columns: 5rem minmax(0, 1fr) minmax(11rem, 0.8fr);
@@ -2596,10 +2312,6 @@
                 border-top: 1px solid var(--line);
             }
 
-            .reviews-title {
-                font-size: clamp(3.4rem, 11vw, 6.5rem);
-            }
-
             .experience-item {
                 grid-template-columns: 9rem 1fr;
                 gap: 1.5rem;
@@ -2716,18 +2428,8 @@
             }
 
             .section-title,
-            .reviews-title {
-                font-size: clamp(2.9rem, 12vw, 4.4rem);
-            }
 
             .services-intro,
-            .reviews-header {
-                display: block;
-            }
-
-            .reviews-intro {
-                margin-top: 1.25rem;
-            }
 
             .about-layout {
                 display: flex;
@@ -2819,24 +2521,6 @@
                 border-top: 1px solid var(--line);
             }
 
-            .reviews-wrap {
-                margin-inline: calc(var(--gutter) * -1);
-                padding-inline: var(--gutter);
-            }
-
-            .review-card {
-                flex-basis: 82vw;
-            }
-
-            .reviews-hint {
-                font-size: 0.54rem;
-            }
-
-            .slider-btn {
-                width: 2.5rem;
-                height: 2.5rem;
-            }
-
             .contact-email {
                 display: flex;
                 font-size: clamp(1.4rem, 7vw, 2.4rem);
@@ -2877,27 +2561,6 @@
                 font-size: 16vw;
                 line-height: 0.7;
                 -webkit-text-stroke-width: 0.75px;
-            }
-
-            .review-dialog__inner {
-                padding: 0.7rem;
-            }
-
-            .review-dialog__image {
-                max-height: 62vh;
-            }
-
-            .review-dialog__bottom {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .review-dialog__nav {
-                width: 100%;
-            }
-
-            .review-dialog__nav button {
-                flex: 1;
             }
 
             .back-to-top {
@@ -3004,7 +2667,6 @@
                     <li><a href="#projects" data-nav-link>Projects</a></li>
                     <li><a href="#experience" data-nav-link>Journey</a></li>
                     <li><a href="#stack" data-nav-link>Stack</a></li>
-                    <li><a href="#reviews" data-nav-link>Reviews</a></li>
                 </ul>
 
                 <a class="nav-cta" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
@@ -3466,131 +3128,6 @@
                 </div>
             </div>
         </section>
-        <section class="section" id="reviews">
-            <div class="shell">
-                <div class="reviews-header" data-reveal>
-                    <h2 class="reviews-title">Proof, not<br><em>promises.</em></h2>
-                    <p class="reviews-intro">Screenshots from clients, shared with permission. Click any card to read it
-                        at full size.</p>
-                </div>
-
-                <div class="reviews-wrap" data-reveal>
-                    <div class="reviews-track" id="reviewsTrack" aria-label="Client review screenshots">
-                        <button class="review-card" type="button"
-                            data-review-src="Reviews/WhatsApp Image 2025-11-30 at 3.32.00 AM.jpeg">
-                            <img src="Reviews/WhatsApp Image 2025-11-30 at 3.32.00 AM.jpeg"
-                                alt="Client review screenshot 01" width="280" height="210" loading="lazy">
-                            <span class="review-card__hover" aria-hidden="true">↗</span>
-                            <span class="review-card__meta"><span>Review 01</span><span>Open</span></span>
-                        </button>
-                        <button class="review-card" type="button"
-                            data-review-src="Reviews/WhatsApp Image 2025-11-30 at 3.32.01 AM.jpeg">
-                            <img src="Reviews/WhatsApp Image 2025-11-30 at 3.32.01 AM.jpeg"
-                                alt="Client review screenshot 02" width="280" height="210" loading="lazy">
-                            <span class="review-card__hover" aria-hidden="true">↗</span>
-                            <span class="review-card__meta"><span>Review 02</span><span>Open</span></span>
-                        </button>
-                        <button class="review-card" type="button"
-                            data-review-src="Reviews/WhatsApp Image 2025-11-30 at 3.32.01 AM(1).jpeg">
-                            <img src="Reviews/WhatsApp Image 2025-11-30 at 3.32.01 AM(1).jpeg"
-                                alt="Client review screenshot 03" width="280" height="210" loading="lazy">
-                            <span class="review-card__hover" aria-hidden="true">↗</span>
-                            <span class="review-card__meta"><span>Review 03</span><span>Open</span></span>
-                        </button>
-                        <button class="review-card" type="button"
-                            data-review-src="Reviews/WhatsApp Image 2025-11-30 at 3.32.01 AM(2).jpeg">
-                            <img src="Reviews/WhatsApp Image 2025-11-30 at 3.32.01 AM(2).jpeg"
-                                alt="Client review screenshot 04" width="280" height="210" loading="lazy">
-                            <span class="review-card__hover" aria-hidden="true">↗</span>
-                            <span class="review-card__meta"><span>Review 04</span><span>Open</span></span>
-                        </button>
-                        <button class="review-card" type="button"
-                            data-review-src="Reviews/WhatsApp Image 2025-11-30 at 3.32.02 AM.jpeg">
-                            <img src="Reviews/WhatsApp Image 2025-11-30 at 3.32.02 AM.jpeg"
-                                alt="Client review screenshot 05" width="280" height="210" loading="lazy">
-                            <span class="review-card__hover" aria-hidden="true">↗</span>
-                            <span class="review-card__meta"><span>Review 05</span><span>Open</span></span>
-                        </button>
-                        <button class="review-card" type="button"
-                            data-review-src="Reviews/WhatsApp Image 2025-11-30 at 3.32.02 AM(1).jpeg">
-                            <img src="Reviews/WhatsApp Image 2025-11-30 at 3.32.02 AM(1).jpeg"
-                                alt="Client review screenshot 06" width="280" height="210" loading="lazy">
-                            <span class="review-card__hover" aria-hidden="true">↗</span>
-                            <span class="review-card__meta"><span>Review 06</span><span>Open</span></span>
-                        </button>
-                        <button class="review-card" type="button"
-                            data-review-src="Reviews/WhatsApp Image 2025-11-30 at 3.32.57 AM.jpeg">
-                            <img src="Reviews/WhatsApp Image 2025-11-30 at 3.32.57 AM.jpeg"
-                                alt="Client review screenshot 07" width="280" height="210" loading="lazy">
-                            <span class="review-card__hover" aria-hidden="true">↗</span>
-                            <span class="review-card__meta"><span>Review 07</span><span>Open</span></span>
-                        </button>
-                        <button class="review-card" type="button"
-                            data-review-src="Reviews/WhatsApp Image 2025-11-30 at 3.32.57 AM(1).jpeg">
-                            <img src="Reviews/WhatsApp Image 2025-11-30 at 3.32.57 AM(1).jpeg"
-                                alt="Client review screenshot 08" width="280" height="210" loading="lazy">
-                            <span class="review-card__hover" aria-hidden="true">↗</span>
-                            <span class="review-card__meta"><span>Review 08</span><span>Open</span></span>
-                        </button>
-                        <button class="review-card" type="button"
-                            data-review-src="Reviews/WhatsApp Image 2025-11-30 at 3.32.57 AM(2).jpeg">
-                            <img src="Reviews/WhatsApp Image 2025-11-30 at 3.32.57 AM(2).jpeg"
-                                alt="Client review screenshot 09" width="280" height="210" loading="lazy">
-                            <span class="review-card__hover" aria-hidden="true">↗</span>
-                            <span class="review-card__meta"><span>Review 09</span><span>Open</span></span>
-                        </button>
-                        <button class="review-card" type="button"
-                            data-review-src="Reviews/WhatsApp Image 2025-11-30 at 3.32.58 AM.jpeg">
-                            <img src="Reviews/WhatsApp Image 2025-11-30 at 3.32.58 AM.jpeg"
-                                alt="Client review screenshot 10" width="280" height="210" loading="lazy">
-                            <span class="review-card__hover" aria-hidden="true">↗</span>
-                            <span class="review-card__meta"><span>Review 10</span><span>Open</span></span>
-                        </button>
-                        <button class="review-card" type="button"
-                            data-review-src="Reviews/WhatsApp Image 2025-11-30 at 3.32.58 AM(1).jpeg">
-                            <img src="Reviews/WhatsApp Image 2025-11-30 at 3.32.58 AM(1).jpeg"
-                                alt="Client review screenshot 11" width="280" height="210" loading="lazy">
-                            <span class="review-card__hover" aria-hidden="true">↗</span>
-                            <span class="review-card__meta"><span>Review 11</span><span>Open</span></span>
-                        </button>
-                        <button class="review-card" type="button"
-                            data-review-src="Reviews/WhatsApp Image 2025-11-30 at 3.32.58 AM(2).jpeg">
-                            <img src="Reviews/WhatsApp Image 2025-11-30 at 3.32.58 AM(2).jpeg"
-                                alt="Client review screenshot 12" width="280" height="210" loading="lazy">
-                            <span class="review-card__hover" aria-hidden="true">↗</span>
-                            <span class="review-card__meta"><span>Review 12</span><span>Open</span></span>
-                        </button>
-                        <button class="review-card" type="button"
-                            data-review-src="Reviews/WhatsApp Image 2025-11-30 at 3.32.58 AM(3).jpeg">
-                            <img src="Reviews/WhatsApp Image 2025-11-30 at 3.32.58 AM(3).jpeg"
-                                alt="Client review screenshot 13" width="280" height="210" loading="lazy">
-                            <span class="review-card__hover" aria-hidden="true">↗</span>
-                            <span class="review-card__meta"><span>Review 13</span><span>Open</span></span>
-                        </button>
-                        <button class="review-card" type="button"
-                            data-review-src="Reviews/WhatsApp Image 2025-11-30 at 3.32.59 AM.jpeg">
-                            <img src="Reviews/WhatsApp Image 2025-11-30 at 3.32.59 AM.jpeg"
-                                alt="Client review screenshot 14" width="280" height="210" loading="lazy">
-                            <span class="review-card__hover" aria-hidden="true">↗</span>
-                            <span class="review-card__meta"><span>Review 14</span><span>Open</span></span>
-                        </button>
-                    </div>
-
-                    <div class="reviews-controls">
-                        <p class="reviews-hint">Drag to browse / use the arrows</p>
-                        <div class="slider-buttons">
-                            <button class="slider-btn" id="reviewsPrev" type="button" aria-label="Previous reviews">
-                                <span aria-hidden="true">←</span>
-                            </button>
-                            <button class="slider-btn" id="reviewsNext" type="button" aria-label="Next reviews">
-                                <span aria-hidden="true">→</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <section class="contact" id="contact">
             <div class="shell">
                 <div class="contact-top" data-reveal>
@@ -3652,25 +3189,6 @@
         <span aria-hidden="true">↑</span>
     </button>
 
-    <dialog class="review-dialog" id="reviewDialog" aria-labelledby="reviewDialogTitle">
-        <div class="review-dialog__inner">
-            <div class="review-dialog__top">
-                <p id="reviewDialogTitle">Client review <span id="reviewDialogIndex">01</span> / 14</p>
-                <button class="review-dialog__close" id="reviewDialogClose" type="button">
-                    Close <span aria-hidden="true">×</span>
-                </button>
-            </div>
-            <img class="review-dialog__image" id="reviewDialogImage" alt="Client review screenshot expanded">
-            <div class="review-dialog__bottom">
-                <p>Shared with permission / WhatsApp</p>
-                <div class="review-dialog__nav">
-                    <button id="reviewDialogPrev" type="button">← Previous</button>
-                    <button id="reviewDialogNext" type="button">Next →</button>
-                </div>
-            </div>
-        </div>
-    </dialog>
-
     <noscript>
         <style>
             .loader { display: none !important; }
@@ -3700,23 +3218,10 @@
             const mobileMenu = document.getElementById('mobileMenu');
             const navLinks = [...document.querySelectorAll('[data-nav-link]')];
 
-            const reviewsTrack = document.getElementById('reviewsTrack');
-            const reviewsPrev = document.getElementById('reviewsPrev');
-            const reviewsNext = document.getElementById('reviewsNext');
-            const reviewButtons = [...document.querySelectorAll('.review-card')];
-
-            const reviewDialog = document.getElementById('reviewDialog');
-            const reviewDialogImage = document.getElementById('reviewDialogImage');
-            const reviewDialogIndex = document.getElementById('reviewDialogIndex');
-            const reviewDialogClose = document.getElementById('reviewDialogClose');
-            const reviewDialogPrev = document.getElementById('reviewDialogPrev');
-            const reviewDialogNext = document.getElementById('reviewDialogNext');
-
             let lenis = null;
             let loaderFinished = false;
             let assetsReady = false;
             let menuOpen = false;
-            let currentReview = 0;
             let lastScrollY = window.scrollY;
             const loaderStarted = performance.now();
 
@@ -3725,7 +3230,7 @@
             }
 
             function resumeLenis() {
-                if (lenis && loaderFinished && !body.classList.contains('is-dialog-open')) {
+                if (lenis && loaderFinished) {
                     lenis.start();
                 }
             }
@@ -3835,42 +3340,6 @@
                 if (returnFocus) menuToggle.focus();
             }
 
-            function showReview(index) {
-                if (!reviewButtons.length) return;
-                const normalized = (index + reviewButtons.length) % reviewButtons.length;
-                currentReview = normalized;
-                const button = reviewButtons[normalized];
-                const thumb = button.querySelector('img');
-                reviewDialogImage.src = button.dataset.reviewSrc;
-                reviewDialogImage.alt = thumb ? `${thumb.alt}, expanded` : 'Client review screenshot expanded';
-                reviewDialogIndex.textContent = String(normalized + 1).padStart(2, '0');
-
-                if (!reviewDialog.open) {
-                    if (typeof reviewDialog.showModal === 'function') {
-                        reviewDialog.showModal();
-                    } else {
-                        reviewDialog.setAttribute('open', '');
-                    }
-                    body.classList.add('is-dialog-open');
-                    pauseLenis();
-                }
-            }
-
-            function updateReviewButtons() {
-                const maxScroll = reviewsTrack.scrollWidth - reviewsTrack.clientWidth;
-                reviewsPrev.disabled = reviewsTrack.scrollLeft <= 2;
-                reviewsNext.disabled = reviewsTrack.scrollLeft >= maxScroll - 2;
-            }
-
-            function scrollReviews(direction) {
-                const card = reviewsTrack.querySelector('.review-card');
-                const step = card ? card.getBoundingClientRect().width + 16 : 320;
-                reviewsTrack.scrollBy({
-                    left: direction * step * 2,
-                    behavior: reduceMotion ? 'auto' : 'smooth'
-                });
-            }
-
             function updateLocalTime() {
                 const localTime = document.getElementById('localTime');
                 if (!localTime) return;
@@ -3922,27 +3391,6 @@
                 }
             });
 
-            reviewsPrev.addEventListener('click', () => scrollReviews(-1));
-            reviewsNext.addEventListener('click', () => scrollReviews(1));
-            reviewsTrack.addEventListener('scroll', updateReviewButtons, { passive: true });
-            window.addEventListener('resize', updateReviewButtons);
-            updateReviewButtons();
-
-            reviewButtons.forEach((button, index) => {
-                button.addEventListener('click', () => showReview(index));
-            });
-            reviewDialogClose.addEventListener('click', () => reviewDialog.close());
-            reviewDialogPrev.addEventListener('click', () => showReview(currentReview - 1));
-            reviewDialogNext.addEventListener('click', () => showReview(currentReview + 1));
-            reviewDialog.addEventListener('close', () => {
-                body.classList.remove('is-dialog-open');
-                reviewDialogImage.removeAttribute('src');
-                resumeLenis();
-            });
-            reviewDialog.addEventListener('click', (event) => {
-                if (event.target === reviewDialog) reviewDialog.close();
-            });
-
             backToTop.addEventListener('click', () => {
                 if (lenis) {
                     lenis.scrollTo(0, { duration: 1.1 });
@@ -3954,12 +3402,6 @@
             document.addEventListener('keydown', (event) => {
                 if (event.key === 'Escape') {
                     closeMenu();
-                }
-                if (reviewDialog.open && event.key === 'ArrowLeft') {
-                    showReview(currentReview - 1);
-                }
-                if (reviewDialog.open && event.key === 'ArrowRight') {
-                    showReview(currentReview + 1);
                 }
             });
 
@@ -3992,7 +3434,7 @@
                         wheelMultiplier: 0.95,
                         touchMultiplier: 1.4
                     });
-                    if (!loaderFinished || menuOpen || body.classList.contains('is-dialog-open')) {
+                    if (!loaderFinished || menuOpen) {
                         lenis.stop();
                     }
                 }).catch(() => {
