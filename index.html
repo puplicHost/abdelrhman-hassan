@@ -1494,6 +1494,86 @@
             color: var(--accent);
         }
 
+        /* Project paths */
+        .project-paths {
+            background: var(--bg-elevated);
+        }
+
+        .project-paths__intro {
+            max-width: 36rem;
+            margin: -1.5rem 0 2.5rem auto;
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .project-path-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            border-top: 1px solid var(--line-strong);
+            border-left: 1px solid var(--line-strong);
+        }
+
+        .project-path-card {
+            display: flex;
+            min-height: 15rem;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: clamp(1.25rem, 2.5vw, 2rem);
+            border-right: 1px solid var(--line-strong);
+            border-bottom: 1px solid var(--line-strong);
+            color: var(--fg);
+            text-decoration: none;
+            transition: background-color 0.35s ease;
+        }
+
+        .project-path-card:hover {
+            background: var(--bg-soft);
+        }
+
+        .project-path-card__number {
+            color: var(--accent);
+            font-family: var(--display);
+            font-size: 1rem;
+        }
+
+        .project-path-card h3 {
+            margin-top: 2rem;
+            font-family: var(--display);
+            font-size: clamp(1.7rem, 2.6vw, 2.65rem);
+            font-weight: 400;
+            line-height: 0.98;
+            text-transform: uppercase;
+        }
+
+        .project-path-card p {
+            max-width: 28rem;
+            margin-top: 0.8rem;
+            color: var(--muted);
+            font-size: 0.82rem;
+            line-height: 1.65;
+        }
+
+        .project-path-card__link {
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 1.5rem;
+            color: var(--accent);
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 760px) {
+            .project-path-grid { grid-template-columns: 1fr; }
+            .project-path-card { min-height: 12rem; }
+            .project-path-card h3 { margin-top: 1.25rem; }
+            .project-paths__intro { margin: -1.5rem 0 2rem; }
+        }
+
         /* Experience */
         .experience-list {
             border-top: 1px solid var(--line);
@@ -2921,6 +3001,7 @@
                 <ul class="nav-links">
                     <li><a href="#about" data-nav-link>About</a></li>
                     <li><a href="#services" data-nav-link>Services</a></li>
+                    <li><a href="#projects" data-nav-link>Projects</a></li>
                     <li><a href="#experience" data-nav-link>Journey</a></li>
                     <li><a href="#stack" data-nav-link>Stack</a></li>
                     <li><a href="#reviews" data-nav-link>Reviews</a></li>
@@ -2947,9 +3028,10 @@
         <nav class="mobile-menu__links" aria-label="Mobile">
             <a href="#about"><small>01</small>About<span aria-hidden="true">↗</span></a>
             <a href="#services"><small>02</small>Services<span aria-hidden="true">↗</span></a>
-            <a href="#experience"><small>03</small>Journey<span aria-hidden="true">↗</span></a>
-            <a href="#stack"><small>04</small>Stack<span aria-hidden="true">↗</span></a>
-            <a href="#contact"><small>05</small>Contact<span aria-hidden="true">↗</span></a>
+            <a href="#projects"><small>03</small>Projects<span aria-hidden="true">↗</span></a>
+            <a href="#experience"><small>04</small>Journey<span aria-hidden="true">↗</span></a>
+            <a href="#stack"><small>05</small>Stack<span aria-hidden="true">↗</span></a>
+            <a href="#contact"><small>06</small>Contact<span aria-hidden="true">↗</span></a>
         </nav>
 
         <div class="mobile-menu__bottom">
@@ -3181,11 +3263,48 @@
                 </div>
             </div>
         </section>
-        <section class="section" id="experience">
+        <section class="section project-paths" id="projects">
             <div class="shell">
                 <div class="section-head" data-reveal>
                     <div class="section-meta">
                         <span>03</span>
+                        <span>Selected work / By context</span>
+                    </div>
+                    <h2 class="section-title">
+                        <span class="mask"><span>Three places.</span></span>
+                        <span class="mask"><span>One <em>collection</em>.</span></span>
+                    </h2>
+                    <p class="section-note">Browse the projects by where the work was done.</p>
+                </div>
+
+                <div class="project-path-grid">
+                    <a class="project-path-card" href="projects/freelance.html" data-reveal>
+                        <span class="project-path-card__number">01 / Independent</span>
+                        <h3>Freelance projects</h3>
+                        <p>Work delivered independently for freelance clients.</p>
+                        <span class="project-path-card__link">Open collection <span aria-hidden="true">↗</span></span>
+                    </a>
+                    <a class="project-path-card" href="projects/yaalla.html" data-reveal>
+                        <span class="project-path-card__number">02 / Yaaalla</span>
+                        <h3>Yaaalla projects</h3>
+                        <p>Projects completed as part of my work at Yaaalla.com.</p>
+                        <span class="project-path-card__link">Open collection <span aria-hidden="true">↗</span></span>
+                    </a>
+                    <a class="project-path-card" href="projects/cavlen.html" data-reveal>
+                        <span class="project-path-card__number">03 / Cavlen</span>
+                        <h3>Cavlen projects</h3>
+                        <p>Projects completed as part of my work at Cavlen.</p>
+                        <span class="project-path-card__link">Open collection <span aria-hidden="true">↗</span></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="experience">
+            <div class="shell">
+                <div class="section-head" data-reveal>
+                    <div class="section-meta">
+                        <span>04</span>
                         <span>Journey / Production</span>
                     </div>
                     <h2 class="section-title">
@@ -3302,7 +3421,7 @@
             <div class="shell">
                 <div class="section-head" data-reveal>
                     <div class="section-meta">
-                        <span>04</span>
+                        <span>05</span>
                         <span>Stack / Daily tools</span>
                     </div>
                     <h2 class="section-title">
@@ -3525,10 +3644,8 @@
                                 <span aria-hidden="true">↗</span></a>
                             <a href="https://github.com/puplicHost" target="_blank" rel="noopener noreferrer">GitHub
                                 <span aria-hidden="true">↗</span></a>
-                            <a href="https://www.linkedin.com/in/abdelrahman-hasan-67187a38b/" target="_blank"
+                            <a href="https://eg.linkedin.com/in/abdelrahmanhassan-dev" target="_blank"
                                 rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-                            <a href="https://www.youtube.com/@LinuxUserrr-v1j" target="_blank"
-                                rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>
                         </div>
                     </div>
                     <div class="contact-column">
